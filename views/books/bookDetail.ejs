@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <script src="/javascripts/deleteBook.js"></script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/header.ejs', {activePage: '' }) %>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="hero__container">
+          <h1 class="hero__title">
+            <%= title %>
+          </h1>
+          <p class="hero__text">Welcome to <%= title %>
+          </p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="cards__container">
+          <div class="card-detail">
+            <p class="card-detail__row">
+              <span>Book title: </span>
+              <span>
+                <%= book.title %>
+              </span>
+            </p>
+            <p class="card-detail__row">
+              <span>Book year: </span>
+              <span>
+                <%= book.year %>
+              </span>
+            </p>
+            <p class="card-detail__row">
+              <span>Book author: </span>
+              <span>
+                <%= book.author %>
+              </span>
+            </p>
+          </div>
+          <a href="/books" class="back-btn">&larr; Book list</a>
+        </div>
+      </div>
+
+
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+</body>
+
+</html>

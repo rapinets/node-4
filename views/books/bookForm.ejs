@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= book.id ? 'Edit book' : 'Create book' %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/header.ejs', {activePage: '' }) %>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="hero__container">
+          <h1 class="hero__title">
+            <%= book.id ? 'Edit book' : 'Create book' %>
+          </h1>
+          <p class="hero__text">Welcome to <%= title %>
+          </p>
+        </div>
+      </div>
+      <div class="form__container">
+        <form action="<%= book.id ? `/books/update/${book.id}` : '/books/create' %>" class="form-create" method="POST">
+          <label>
+            <span>Book title</span>
+            <input type="text" name="title" value="<%= book.title %>">
+          </label>
+          <label>
+            <span>Book author</span>
+            <input type="text" name="author" value="<%= book.author %>">
+          </label>
+          <label>
+            <span>Book year</span>
+            <input type="number" name="year" value="<%= book.year %>">
+          </label>
+          <button type="submit" class="card__del_btn">
+            <%= book.id ? 'Save' : 'Add' %>
+          </button>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+</body>
+
+</html>

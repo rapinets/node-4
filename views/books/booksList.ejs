@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <script src="/javascripts/deleteBook.js"></script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('../components/header.ejs', {activePage: 'books' }) %>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="hero__container">
+          <h1 class="hero__title">
+            <%= title %>
+          </h1>
+          <p class="hero__text">Welcome to <%= title %>
+          </p>
+        </div>
+      </div>
+      <div class="search">
+        <div class="search__container">
+          <form method="GET" class="search__form form-search">
+            <input type="text" class="form-search__input" placeholder="Search by author..." name="author">
+            <span>or</span>
+            <input type="number" class="form-search__input" placeholder="Enter year..." name="year">
+            <button class="form-search__btn">Search</button>
+          </form>
+          <a href="/books/create" class="card__del_btn">+ Add New</a>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="cards__container">
+          <ul class="cards__list">
+            <% books.forEach(book=> { %>
+              <li class="card">
+                <div class="card__header">
+                  <h2 class="card__title">
+                    <a href="<%= `/books/${book.id}` %>" class="card__link">
+                      <%= book.title %>
+                    </a>
+                  </h2>
+                </div>
+                <div class="card__body">
+                  <div class="card__text">
+                    <span>
+                      <%= book.year %>
+                    </span>
+                    <span>
+                      <%= book.author %>
+                    </span>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <a href="<%= `/books/update/${book.id}` %>" class="card__edit_btn">Edit</a>
+                  <button class="card__del_btn" onclick="deleteBook('<%= book.id %>')">Delete</button>
+                </div>
+
+              </li>
+              <% }) %>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <%- include('../components/footer.ejs') %>
+    </footer>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <%- include('./components/header.ejs', {activePage: 'home' }) %>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="hero__container">
+          <h1 class="hero__title">
+            <%= title %>
+          </h1>
+          <p class="hero__text">Welcome to <%= title %>
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <%- include('./components/footer.ejs') %>
+    </footer>
+  </div>
+</body>
+
+</html>
